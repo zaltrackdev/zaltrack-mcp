@@ -1,0 +1,96 @@
+{
+  "$schema": "https://raw.githubusercontent.com/modelcontextprotocol/mcpb/main/schemas/mcpb-manifest-v0.4.schema.json",
+  "manifest_version": "0.4",
+  "name": "zaltrack-mcp",
+  "display_name": "ZalTrack",
+  "version": "0.1.0",
+  "description": "ZalTrack Zalando price tracking API for Claude.",
+  "long_description": "Track Zalando prices and products with a scheduled watchlist, price history and alerts.\n\nZALANDO® is a registered trademark of Zalando SE. ZalTrack is not affiliated with, endorsed or sponsored by Zalando.",
+  "author": {
+    "name": "ZalTrack",
+    "email": "contact@zaltrack.dev",
+    "url": "https://www.zaltrack.dev"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/zaltrackdev/zaltrack-mcp"
+  },
+  "homepage": "https://www.zaltrack.dev",
+  "documentation": "https://github.com/zaltrackdev/zaltrack-mcp#readme",
+  "support": "mailto:contact@zaltrack.dev",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/dist/stdio.js",
+    "mcp_config": {
+      "command": "node",
+      "args": ["${__dirname}/server/dist/stdio.js"],
+      "env": {
+        "ZALTRACK_API_KEY": "${user_config.ZALTRACK_API_KEY}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "check_product",
+      "description": "Asks for a check right away (1 credit), at most once per 5 minutes; earlier calls return the product unchanged. A paused product has to be resumed first. The check runs in the background; with wait=t…"
+    },
+    {
+      "name": "untrack_product",
+      "description": "Removes the product and its price history."
+    },
+    {
+      "name": "get_account",
+      "description": "Your plan, the credits left (monthly allowance and packs), how many products you track and the credits they use per month, the credits each alert email costs, the days of history you can read and, on…"
+    },
+    {
+      "name": "get_article_history",
+      "description": "Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000…"
+    },
+    {
+      "name": "get_price_history",
+      "description": "The product's latest state and every price read of the period, oldest first. The history covers every read of this article reference on this marketplace, including those made before you added it, so…"
+    },
+    {
+      "name": "list_products",
+      "description": "Your watchlist, newest first, with each product's latest state and its recent prices (trend). Filter with article_id (and marketplace) to know if a product is tracked, or with filter to get the same…"
+    },
+    {
+      "name": "search_zalando",
+      "description": "Zalando search results (sponsored included), to find the article reference of a product. Free, limited to 30 searches per hour."
+    },
+    {
+      "name": "track_product",
+      "description": "Adds an article reference or a Zalando link to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get…"
+    },
+    {
+      "name": "update_product",
+      "description": "Target price, drop alerts, check interval, or pause. Send only what changes. On the free plan, alerts (price drop, back in stock, target price) email for the first 5 products added among the active o…"
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "mcp",
+    "zaltrack",
+    "zalando",
+    "price-tracking",
+    "price-history",
+    "fashion"
+  ],
+  "license": "MIT",
+  "compatibility": {
+    "platforms": ["darwin", "win32", "linux"],
+    "runtimes": {
+      "node": ">=20"
+    }
+  },
+  "user_config": {
+    "ZALTRACK_API_KEY": {
+      "type": "string",
+      "title": "ZalTrack API key",
+      "description": "Your API key from https://www.zaltrack.dev/app.",
+      "required": true,
+      "sensitive": true
+    }
+  }
+}

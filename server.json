@@ -1,0 +1,44 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "dev.zaltrack/mcp",
+  "title": "ZalTrack",
+  "description": "Track Zalando prices and products with a scheduled watchlist, price history and alerts.",
+  "version": "0.1.0",
+  "websiteUrl": "https://www.zaltrack.dev",
+  "repository": {
+    "url": "https://github.com/zaltrackdev/zaltrack-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@zaltrack/mcp",
+      "version": "0.1.0",
+      "environmentVariables": [
+        {
+          "name": "ZALTRACK_API_KEY",
+          "description": "ZalTrack API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ],
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://www.zaltrack.dev/api/mcp",
+      "headers": [
+        {
+          "name": "Authorization",
+          "description": "Bearer followed by your ZalTrack API key.",
+          "isRequired": true,
+          "isSecret": true
+        }
+      ]
+    }
+  ]
+}
