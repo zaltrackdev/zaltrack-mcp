@@ -1,5 +1,7 @@
 # ZalTrack MCP Server
 
+[![zaltrackdev/zaltrack-mcp MCP server](https://glama.ai/mcp/servers/zaltrackdev/zaltrack-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zaltrackdev/zaltrack-mcp)
+
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [ZalTrack](https://www.zaltrack.dev) Zalando price tracking API.
 
 Track Zalando prices and products with a scheduled watchlist, price history and alerts.
