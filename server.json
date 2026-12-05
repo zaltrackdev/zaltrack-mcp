@@ -3,7 +3,7 @@
   "name": "dev.zaltrack/mcp",
   "title": "ZalTrack",
   "description": "Track Zalando prices and products with a scheduled watchlist, price history and alerts.",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "websiteUrl": "https://www.zaltrack.dev",
   "repository": {
     "url": "https://github.com/zaltrackdev/zaltrack-mcp",
@@ -13,7 +13,7 @@
     {
       "registryType": "npm",
       "identifier": "@zaltrack/mcp",
-      "version": "0.1.0",
+      "version": "0.3.0",
       "environmentVariables": [
         {
           "name": "ZALTRACK_API_KEY",

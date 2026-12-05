@@ -75,7 +75,7 @@ export const CATALOG: readonly EndpointEntry[] = [
     path: "/history",
     methods: ["GET"],
     description:
-      "Price history of any article reference. Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000 points is thinned evenly, keeping its f…",
+      "Price history of any article reference. Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in another currency than the marketplace's i…",
     params: [
       {
         name: "article_id",
@@ -221,14 +221,14 @@ export const CATALOG: readonly EndpointEntry[] = [
     path: "/products",
     methods: ["POST"],
     description:
-      "Track a product. Adds an article reference or a Zalando link to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get the answer once it's done (up to 45 seco…",
+      "Track a product. Adds an article reference or a Zalando link to your watchlist. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its link. The first check runs in the back…",
     params: [
       {
         name: "product",
         type: "string",
         required: true,
         description:
-          "article reference (NI112N022-A11) or Zalando product link",
+          "article reference (NI112N022-A11) or Zalando product link. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send its link.",
       },
       {
         name: "marketplace",
@@ -298,7 +298,6 @@ export const CATALOG: readonly EndpointEntry[] = [
         required: false,
         description:
           "Minutes between two checks (1440 = daily). Checks faster than daily need a plan or a credit pack: every 60 minutes with a pack or Starter, 30 with Pro, 5 with Business.",
-        default: 1440,
       },
       {
         name: "alert_on_drop",
@@ -311,7 +310,8 @@ export const CATALOG: readonly EndpointEntry[] = [
         name: "paused",
         type: "boolean",
         required: false,
-        description: "Stop checking (and charging) for now; false resumes",
+        description:
+          "Stop checking (and charging) for now; false resumes, unless our team paused it (paused_by_team)",
       },
     ],
     hints: {

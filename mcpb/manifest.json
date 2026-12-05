@@ -3,7 +3,7 @@
   "manifest_version": "0.4",
   "name": "zaltrack-mcp",
   "display_name": "ZalTrack",
-  "version": "0.1.0",
+  "version": "0.3.0",
   "description": "ZalTrack Zalando price tracking API for Claude.",
   "long_description": "Track Zalando prices and products with a scheduled watchlist, price history and alerts.\n\nZALANDO® is a registered trademark of Zalando SE. ZalTrack is not affiliated with, endorsed or sponsored by Zalando.",
   "author": {
@@ -45,7 +45,7 @@
     },
     {
       "name": "get_article_history",
-      "description": "Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A history of more than 5000…"
+      "description": "Every price ZalTrack read for an article reference on a marketplace over the period, whoever tracks it, oldest first, with the lowest, highest and average of those prices. A price the store gave in a…"
     },
     {
       "name": "get_price_history",
@@ -61,7 +61,7 @@
     },
     {
       "name": "track_product",
-      "description": "Adds an article reference or a Zalando link to your watchlist. The first check runs in the background within seconds (checking is true until then): poll GET /products/{id}, or send wait: true to get…"
+      "description": "Adds an article reference or a Zalando link to your watchlist. A reference alone works only for an article ZalTrack already knows (a search result, or one added by its link before): otherwise send it…"
     },
     {
       "name": "update_product",
