@@ -1,6 +1,8 @@
 # ZalTrack MCP Server
 
 [![zaltrackdev/zaltrack-mcp MCP server](https://glama.ai/mcp/servers/zaltrackdev/zaltrack-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zaltrackdev/zaltrack-mcp)
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-zaltrackdev-zaltrack-mcp-1076fffc/badge.svg)](https://www.tensorblock.co/mcp/servers/github-zaltrackdev-zaltrack-mcp-1076fffc)
+
 
 Official [Model Context Protocol](https://modelcontextprotocol.io) server for the [ZalTrack](https://www.zaltrack.dev) Zalando price tracking API.
 
